@@ -8,7 +8,7 @@ const maxBad = n => Math.floor((n - 1) / 2);
 
 let S = {
   screen: "setup", names: ["", "", "", "", ""], scores: [0, 0, 0, 0, 0], uc: 1, white: 1,
-  cats: Object.keys(PACKS), custom: "", used: [], game: null
+  cats: Object.keys(PACKS), custom: "", used: [], game: null, theme: "classic"
 };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
 S.cats = S.cats.filter(c => PACKS[c]);
@@ -141,6 +141,9 @@ const screens = {
     return [
       h("div", {}, h("p", { class: "kicker" }, "who's faking it?"), h("h1", { class: "logo" }, "Undercover")),
       h("p", { class: "soft" }, "Everyone gets a secret word. Someone's is slightly different. One phone, 3 to 20 players."),
+      h("section", {}, h("h2", {}, "Theme"), h("div", { class: "themes" }, Object.entries(THEMES).map(([id, t]) =>
+        btn([h("span", { class: "dots", "data-theme": id }, ["--bg", "--title", "--btn"].map(c => h("i", { style: `background:var(${c})` }))), t.name],
+          () => { S.theme = id; applyTheme(id); const y = scrollY; render(); scrollTo(0, y); app.querySelector(".themes [aria-pressed=true]").focus({ preventScroll: true }); }, "", { "aria-pressed": S.theme === id })))),
       h("section", {},
         stepper("Players", n, () => resize(-1), () => resize(1), n > MIN, n < MAX),
         h("div", { class: "names" }, S.names.map((v, i) => h("input", {
@@ -201,7 +204,7 @@ const screens = {
       h("div", {}, h("p", { class: "kicker" }, "round " + G.round), h("h1", {}, "Give your clues")),
       h("p", {}, "One short clue each, in this order. Then talk it out and vote."),
       h("ol", {}, order().map((i, k) => h("li", {}, h("span", {}, `${k + 1}. ${G.players[i].name}`)))),
-      h("p", { class: "soft" }, `Still hiding: ${left("uc")} Undercover, ${left("white")} Mr. White`),
+      h("p", { class: "soft note" }, `Still hiding: ${left("uc")} Undercover, ${left("white")} Mr. White`),
       h("div", { class: "spacer" }),
       btn("Time to vote", () => go("vote")),
       btn("I forgot my word", () => go("forgot"), "quiet"),
@@ -267,8 +270,8 @@ const screens = {
       h("div", {}, h("p", { class: "kicker" }, "game over"), h("h1", {}, title)),
       G.note ? h("p", {}, G.note) : null,
       h("ul", {},
-        h("li", {}, h("span", {}, "Civilian word"), h("span", { style: "color:var(--butter)" }, G.civ)),
-        h("li", {}, h("span", {}, "Undercover word"), h("span", { style: "color:var(--pink)" }, G.uc))),
+        h("li", {}, h("span", {}, "Civilian word"), h("span", { style: "color:var(--title)" }, G.civ)),
+        h("li", {}, h("span", {}, "Undercover word"), h("span", { style: "color:var(--kick)" }, G.uc))),
       h("h2", {}, "Scoreboard"),
       h("ol", {}, board.map(p => h("li", { class: p.alive ? "" : "out" }, h("span", {}, p.name),
         h("span", {}, `${ROLE[p.role]} · ${p.total}${p.pts ? ` (+${p.pts})` : ""}`)))),
@@ -286,5 +289,7 @@ function render() {
   save();
 }
 // After a reload, never reopen straight onto a secret word.
+if (!THEMES[S.theme]) S.theme = "classic";
+applyTheme(S.theme);
 if (S.screen === "word" && S.game) { S.screen = S.game.peek !== null ? "clues" : "pass"; S.game.peek = null; }
 render();

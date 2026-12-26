@@ -1,0 +1,62 @@
+/* Each theme only changes these colours plus the artwork behind the game. */
+[data-theme=classic]{--bg:#2b1a14;--sky:var(--bg);--card:#3b261e;--line:#6b4c3f;--title:#ffe08a;--kick:#ffc4d3;--text:#fff6e5;--soft:#dcc3b3;--btn:#ffe08a;--on-btn:#2b1a14;--word:#ffe08a;--on-word:#2b1a14;--chip:#ffc4d3;--on-chip:#2b1a14}
+[data-theme=christmas]{--bg:#0b2a2b;--sky:linear-gradient(#0a2430,#124a3a);--card:#15503d;--line:#3f8266;--title:#ffe3a1;--kick:#ffc0ba;--text:#fff8ec;--soft:#d3e6da;--btn:#c9262f;--on-btn:#fff;--word:#fff8ec;--on-word:#a51f28;--chip:#ffe3a1;--on-chip:#0c3528;--panel:#0c382deb}
+[data-theme=ghibli]{--bg:#a5daf0;--sky:linear-gradient(#8fd0ee,#e4f5f2 75%);--card:#fffdf6;--line:#a9c6b0;--title:#17503f;--kick:#8f271d;--text:#1d3a33;--soft:#36534a;--btn:#b93a29;--on-btn:#fff;--word:#fffdf6;--on-word:#17503f;--chip:#2f7550;--on-chip:#fff;--panel:#f7f8e9ed}
+[data-theme=potter]{--bg:#12142b;--sky:linear-gradient(#0b0e24,#33264f);--card:#26264b;--line:#5d5788;--title:#f3cc68;--kick:#ecd3a8;--text:#f8efdc;--soft:#cfc8df;--btn:#7c1d28;--on-btn:#ffe7b0;--word:#ecd9ae;--on-word:#3b1d12;--chip:#f3cc68;--on-chip:#1a1836;--panel:#15162feb}
+
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--sky);pointer-events:none}
+#scene>svg,#scene>div,#scene i{position:absolute;display:block}
+#scene .hills{left:0;bottom:0;width:100%;height:30%}
+#scene .feature{bottom:0;left:50%;width:min(440px,112vw);transform:translateX(-50%)}
+#scene .bits{inset:0}
+
+/* Panels keep text readable on top of the artwork */
+html:not([data-theme=classic]) :is(section,details){background:var(--panel);border:0;border-radius:18px;padding:16px}
+html:not([data-theme=classic]) button.quiet{background:var(--panel);color:var(--text)}
+html:not([data-theme=classic]) .note{background:var(--panel);border-radius:12px;padding:8px 14px}
+html:not([data-theme=classic]) .word{box-shadow:0 10px 30px #0005}
+
+/* Theme picker */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.themes button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);padding:8px 12px;line-height:1.2}
+.themes button[aria-pressed=true]{border-color:var(--title);font-weight:700}
+.dots{display:flex;flex-shrink:0}
+.dots i{width:18px;height:18px;border-radius:50%;border:1px solid #0004}
+.dots i+i{margin-left:-7px}
+
+/* Christmas */
+#scene .lights{top:0;left:0;width:100%;height:max(46px,6.2vw)}
+[data-theme=christmas] main{padding-top:max(56px,7vw)}
+.snow i{top:-10px;border-radius:50%;background:#fff;opacity:.55;animation:snow linear infinite}
+.bulb{animation:glow 2.8s infinite}
+[data-theme=christmas] .word.shut{background:linear-gradient(90deg,transparent 46%,#ffd166 46% 54%,transparent 54%) top/100% 62px no-repeat,#b3202a;border:0;color:#fff}
+
+/* Ghibli */
+.cloud{left:-300px;animation:cloud linear infinite}
+.leaves i{left:-20px;width:14px;height:9px;background:#5fa353;opacity:.7;border-radius:0 100% 0 100%;animation:leaf linear infinite}
+[data-theme=ghibli] .word.shut{border-color:#5fa353;color:#17503f}
+
+/* Harry Potter */
+.moon{bottom:19%;right:7%;width:64px;height:64px;border-radius:50%;background:#fbeec2;box-shadow:0 0 50px 12px #fbeec255}
+.stars i{border-radius:50%;background:#fff;animation:glow 4s infinite}
+.candles i{left:var(--x);width:7px;height:30px;border-radius:2px;background:linear-gradient(#fff6dc,#d9c69a);animation:bob 5s ease-in-out infinite;opacity:.85}
+.candles i::before{content:"";position:absolute;left:0;top:-14px;width:7px;height:13px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#ffb938;box-shadow:0 0 16px 5px #ffb93877}
+[data-theme=potter] button.main{border:1px solid #d9ab4c}
+[data-theme=potter] .word{border:1px solid #b9995a}
+[data-theme=potter] .word.shut{background:#ecd9ae;color:#3b1d12;border:1px solid #b9995a}
+
+/* Little emblem on the face-down card */
+html:not([data-theme=classic]) .word.shut::before{content:"";display:block;height:84px;margin:0 auto 14px;background-position:center;background-size:contain;background-repeat:no-repeat}
+[data-theme=christmas] .word.shut{padding-top:34px}
+[data-theme=christmas] .word.shut::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='%23ffd166' stroke='%23d99b26' stroke-width='3'%3E%3Cpath d='M56 42 40 76l16-6 6-26zM64 42l16 34-16-6-6-26z'/%3E%3Cpath d='M60 38C40 0 6 6 12 32s34 16 48 6zM60 38c20-38 54-32 48-6S74 48 60 38z'/%3E%3Ccircle cx='60' cy='38' r='10'/%3E%3C/g%3E%3C/svg%3E")}
+[data-theme=ghibli] .word.shut::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M60 38q4 22-8 40' fill='none' stroke='%234d8a42' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M60 44C40 58 8 50 10 34 14 12 44 2 64 4s48 14 46 32-34 22-50 8z' fill='%236fb35c'/%3E%3Cpath d='M60 42 24 30M60 42 48 12M60 42l24-26M60 42l38-6' stroke='%234d8a42' stroke-width='2.5' fill='none'/%3E%3C/svg%3E")}
+[data-theme=potter] .word.shut{padding-top:30px}
+[data-theme=potter] .word.shut::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M8 6h104v68H8z' fill='%23f7ebcb' stroke='%23a8864a' stroke-width='2'/%3E%3Cpath d='M8 74l40-34M112 74 72 40M8 6l52 42L112 6' fill='none' stroke='%23a8864a' stroke-width='2'/%3E%3Cpath d='M60 32c6-3 9 2 13 5s1 8 0 12-6 5-10 8-9-1-13-4-2-8-2-12 6-7 12-9z' fill='%238e1f2c'/%3E%3Cpath d='m60 38 2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z' fill='%23e2a13c'/%3E%3C/svg%3E")}
+
+@media (min-width:760px){.candles i{left:var(--wide)}}
+@keyframes snow{to{transform:translate(40px,105vh)}}
+@keyframes glow{50%{opacity:.35}}
+@keyframes cloud{to{transform:translateX(calc(100vw + 320px))}}
+@keyframes leaf{50%{transform:translate(55vw,60px) rotate(260deg)}to{transform:translate(110vw,-20px) rotate(520deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){#scene *{animation:none!important}#scene .cloud{left:auto;right:4%}#scene .leaves{display:none}#scene .snow{display:none}}
