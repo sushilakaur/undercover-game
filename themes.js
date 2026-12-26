@@ -7,6 +7,25 @@ const spot = (i, m) => (i * 61.8 + 7) % m;
 const hills = paths => `<svg class="hills" viewBox="0 0 800 300" preserveAspectRatio="none">${paths}</svg>`;
 const pine = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M0-150 38-88H22L56-40H34L74 14H-74L-34-40H-56L-22-88H-38Z"/><path d="M-9 14H9V34H-9Z" fill="#4a2f22"/></g>`;
 
+// Mochi the ginger cat and the dandelion Puffs are original characters.
+const MOCHI = `<g transform="translate(200 238)">
+  <path class="tail" d="M15-6c22 2 25-14 17-24" fill="none" stroke="#e08a3c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-17 0c-3-22 4-36 17-36s20 14 17 36Z" fill="#f0a04b"/><path d="M-8 0c-2-14 2-23 8-23s10 9 8 23Z" fill="#fff1da"/>
+  <path d="M-20-48l1-19 14 9ZM20-48l-1-19-14 9Z" fill="#e08a3c"/>
+  <ellipse cy="-46" rx="22" ry="17" fill="#f0a04b"/><path d="M-3-62h6l-3 9ZM-11-60h5l-1 7ZM11-60h-5l1 7Z" fill="#c96f28"/>
+  <ellipse cy="-39" rx="10" ry="7" fill="#fff1da"/>
+  <g fill="none" stroke="#4a2c1a" stroke-width="2" stroke-linecap="round"><path d="M-14-46q4-5 8 0M6-46q4-5 8 0M-4-38q2 3 4 0q2 3 4 0"/></g>
+  <path d="M-2.5-42h5L0-39Z" fill="#c8553d"/>
+  <path d="M-16-32q16 9 32 0l1 6q-17 9-34 0Z" fill="#2b8a86"/><path d="M7-26l9 13-9 2-5-12Z" fill="#23716e"/>
+</g>`;
+const PUFF = `<svg viewBox="0 0 40 52">
+  <path d="M20 34q-2 9 1 17" fill="none" stroke="#6b9a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="2" stroke-linecap="round">${repeat(16, i => `<path d="M20 19V2" transform="rotate(${i * 22.5} 20 19)"/>`)}</g>
+  <circle cx="20" cy="19" r="12" fill="#fff6cf" stroke="#efd98f"/>
+  <path d="M14 18q2-3 4 0M22 18q2-3 4 0M18 22q2 2 4 0" fill="none" stroke="#6a4a2a" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="13" cy="22" r="1.8" fill="#ffb3a0"/><circle cx="27" cy="22" r="1.8" fill="#ffb3a0"/>
+</svg>`;
+
 const THEMES = {
   classic: { name: "Classic", bar: "#2b1a14", scene: "" },
 
@@ -44,7 +63,9 @@ const THEMES = {
         <g fill="#6fb35c"><circle cx="272" cy="66" r="30"/><circle cx="326" cy="58" r="24"/><circle cx="236" cy="104" r="20"/><circle cx="356" cy="98" r="22"/></g>
         <g><path d="M84 176h74v50H84Z" fill="#fff3dc"/><path d="M72 180l49-42 49 42Z" fill="#c8553d"/><path d="M138 146v-20h11v29Z" fill="#a5432f"/><path d="M112 198h18v28h-18Z" fill="#7a5537"/><path d="M92 190h13v13H92ZM137 190h13v13h-13Z" fill="#7cc3dd"/></g>
         ${repeat(16, i => `<g transform="translate(${12 + i * 25} ${240 + i % 3 * 6})"><path d="M0 0v12" stroke="#4d8a42" stroke-width="2"/><circle r="4.5" fill="${["#fff", "#ff9a8b", "#ffe07a"][i % 3]}"/><circle r="1.7" fill="#e0a030"/></g>`)}
+        ${MOCHI}
       </svg>` +
+      `<div class="bits puffs">${repeat(8, i => `<i style="--x:${[3, 88, 45, 15, 70, 92, 30, 60][i]}%;--wide:${[8, 84, 26, 17, 72, 93, 33, 66][i]}%;bottom:${[17, 24, 27, 3, 2, 8, 22, 19][i]}%;width:${[30, 26, 22, 34, 30, 34, 20, 24][i]}px;animation-delay:${-i * .8}s">${PUFF}</i>`)}</div>` +
       `<div class="bits leaves">${repeat(12, i => `<i style="top:${spot(i, 85)}%;animation-duration:${15 + i % 5 * 3}s;animation-delay:${-spot(i, 26)}s"></i>`)}</div>`
   },
 
